@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLIPSIDE — Spell the Opposite</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">FLIPSIDE <span>↔ spell the opposite</span></div>
+    <div id="hud">
+      <div class="hud-item">SCORE <b id="hud-score">0</b></div>
+      <div class="hud-item">ROUND <b id="hud-round">1/10</b></div>
+      <div class="hud-item">HEARTS <b id="hud-hearts">♥♥♥</b></div>
+      <div class="hud-item">STREAK <b id="hud-streak">0</b></div>
+    </div>
+  </header>
+
+  <main id="screen-start" class="screen">
+    <h1 class="title">FLIP<span>SIDE</span></h1>
+    <p class="tagline">Spell the OPPOSITE! HOT → COLD. FAST → SLOW.</p>
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li>We show a word — <b>HOT</b> — and a hint of what its opposite means.</li>
+        <li>Spell the <b>opposite word</b> from the letter tray. Click tiles or type on your keyboard.</li>
+        <li><b>Enter</b> submits · <b>Backspace</b> undoes · <b>F</b> spends a FLIP token to reveal the first letter.</li>
+        <li>10 rounds, 3 hearts. Wrong word or timeout costs a heart. Streaks multiply your points ×2 at 3, ×3 at 5.</li>
+      </ol>
+      <p class="twist">THE TWIST: this is a word game about MEANING, not just spelling — you have to think of the opposite first.</p>
+    </div>
+    <button id="btn-start" class="big-btn">▶ START FLIPPING</button>
+    <p class="foot">10 rounds · 3 hearts · 1 FLIP token per round · No install, no network</p>
+  </main>
+
+  <main id="screen-play" class="screen" hidden>
+    <div id="timer-wrap"><div id="timer-bar"></div><span id="timer-text">30s</span></div>
+    <div id="target-label">SPELL THE OPPOSITE OF</div>
+    <div id="target-word">HOT</div>
+    <div id="hint-line">Hint: not warm — freezing</div>
+    <div id="slots" aria-label="Your word"></div>
+    <div id="tray" aria-label="Letter tray"></div>
+    <div id="actions">
+      <button id="btn-flip" class="act-btn">⇄ FLIP TOKEN <b id="flip-count">1</b> left — reveal 1st letter (F)</button>
+      <button id="btn-clear" class="act-btn">✕ CLEAR</button>
+      <button id="btn-submit" class="act-btn primary">✓ SUBMIT (Enter)</button>
+    </div>
+    <div id="feedback">Pick letters from the tray — or just type!</div>
+  </main>
+
+  <main id="screen-end" class="screen" hidden>
+    <h1 class="title small">GAME OVER</h1>
+    <p id="end-verdict" class="tagline">You flipped 7 of 10 words!</p>
+    <div class="stats">
+      <div class="stat"><span>FINAL SCORE</span><b id="end-score">0</b></div>
+      <div class="stat"><span>WORDS FLIPPED</span><b id="end-flipped">0 / 10</b></div>
+      <div class="stat"><span>BEST STREAK</span><b id="end-streak">0</b></div>
+      <div class="stat"><span>ACCURACY</span><b id="end-accuracy">0%</b></div>
+    </div>
+    <div id="end-list"></div>
+    <button id="btn-again" class="big-btn">↻ PLAY AGAIN</button>
+  </main>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
